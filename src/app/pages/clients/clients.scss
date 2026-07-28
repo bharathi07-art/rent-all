@@ -1,0 +1,47 @@
+.clients-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+    gap:25px;
+}
+
+.client-card{
+    background:white;
+    border-radius:18px;
+    padding-bottom:20px;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+    transition:.3s;
+    text-align:center;
+}
+
+.client-card:hover{
+    transform:translateY(-8px);
+}
+
+.clients-image{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.client-card p{
+    margin-top:10px;
+    color:#4b5563;
+}
+
+.add-client-button{
+    margin-top:35px;
+    background:#10b981;
+    color:white;
+    border:none;
+    padding:14px 30px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.add-client-button:hover{
+    background:#059669;
+}

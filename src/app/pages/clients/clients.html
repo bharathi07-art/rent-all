@@ -1,0 +1,19 @@
+<div class="clients-container">
+    @for ( client of clients.clientInfo(); track client._id) {
+
+        <div class="client-card">
+           <img src="../../assets/images/clients.jpg" alt="Clients Image" class="clients-image" />
+            <p><a [routerLink]="['/clients', client._id]">Client name: {{ client.name }}</a></p>
+            <p>Client email: {{ client.email }}</p>
+            <p>Client phone: {{ client.phone }}</p>
+            <button class="edit" (click)="editClient(client._id)">
+                Edit Client
+            </button>
+            <button class="delete" (click)="deleteClient(client._id)">
+                Delete Client
+            </button>
+        </div>
+    }              
+  
+</div>
+<button class="add-client-button" routerLink="/add-client">Add Client</button>

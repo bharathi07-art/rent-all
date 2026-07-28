@@ -1,0 +1,80 @@
+
+
+<div class="form-container">
+
+    <div class="form-card">
+
+        <h2>Add New Car</h2>
+        <p class="subtitle">
+            Fill in the information below to add a new vehicle.
+        </p>
+
+        <form [formGroup]="carForm" (ngSubmit)="onSubmit()">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="brand">Brand</label>
+                    <input
+                        type="text"
+                        id="brand"
+                        placeholder="Brand"
+                        formControlName="brand">
+                </div>
+
+                <div class="form-group">
+                    <label for="model">Model</label>
+                    <input
+                        type="text"
+                        id="model"
+                        placeholder="Model"
+                        formControlName="model">
+                </div>
+
+                <div class="form-group">
+                    <label for="gear">Transmission</label>
+
+                    <select
+                        id="gear"
+                        formControlName="gear">
+
+                        <option value="">Select...</option>
+                        <option>Automatic</option>
+                        <option>Manual</option>
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="kilometers">Kilometers</label>
+                    <input
+                        type="number"
+                        id="kilometers"
+                        placeholder="Kilometers"
+                        formControlName="kilometers">
+                </div>
+
+            </div>
+
+            <div class="buttons">
+
+                <button
+                    type="button"
+                    class="cancel"
+                    (click)="onCancel()">
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="save">
+                    Add Car
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

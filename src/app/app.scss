@@ -1,0 +1,80 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f5f7fb;
+}
+
+.main{
+    display:flex;
+    min-height:100vh;
+}
+
+/* ==========================
+        SIDEBAR
+========================== */
+
+.header{
+    width:260px;
+    background:#111827;
+    color:white;
+    padding:30px 20px;
+    display:flex;
+    flex-direction:column;
+}
+
+.title{
+    font-size:28px;
+    font-weight:700;
+    margin-bottom:40px;
+    color:#fff;
+}
+
+.nav{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.nav a{
+    text-decoration:none;
+    color:#cbd5e1;
+    padding:14px 18px;
+    border-radius:12px;
+    transition:.3s;
+    font-size:17px;
+    font-weight:500;
+}
+
+.nav a:hover{
+    background:#1f2937;
+    color:white;
+}
+
+.nav a.active{
+    background:#2563eb;
+    color:white;
+}
+
+/* ==========================
+        CONTENT
+========================== */
+
+.content{
+    flex:1;
+    padding:40px;
+    overflow:auto;
+    background:#f4f6fb;
+}
+
+.content .title{
+    color:#111827;
+    margin-bottom:25px;
+}

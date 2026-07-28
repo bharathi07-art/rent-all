@@ -1,0 +1,19 @@
+<div>
+  <h2>Edit Client</h2>
+  <form [formGroup]="clientForm" (ngSubmit)="onSubmit()">
+    <div>
+      <label for="name">Name:</label>
+      <input type="text" id="name" formControlName="name" value="{{ singleClient.name }}">
+    </div>
+    <div>
+      <label for="email">E-mail:</label>
+      <input type="text" id="email" formControlName="email" value="{{ singleClient.email }}">
+    </div>
+    <div>
+      <label for="phone">Phone:</label>
+      <input type="text" id="phone" formControlName="phone" value="{{ singleClient.phone }}">
+    </div>
+    <button type="submit">Save Changes</button>
+    <button type="button"  (click)="onCancel()">Cancel</button>
+  </form>
+</div>

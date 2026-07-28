@@ -1,0 +1,72 @@
+<div class="single-car">
+
+    <div class="car-header">
+
+        <img src="assets/images/car1.jpg"
+             alt="Toyota Camry"
+             class="car-image">
+
+        <div class="car-info">
+
+            <h1>{{ singleCar.brand }} {{ singleCar.model }}</h1>
+
+            <span class="status available">
+                Available
+            </span>
+
+            <div class="details">
+
+                <div class="detail">
+                    <span>Brand</span>
+                    <strong>{{ singleCar.brand }}</strong>
+                </div>
+
+                <div class="detail">
+                    <span>Model</span>
+                    <strong>{{ singleCar.model }}</strong>
+                </div>
+
+                <div class="detail">
+                    <span>Year</span>
+                    <strong>{{ singleCar.year }}</strong>
+                </div>
+
+                <div class="detail">
+                    <span>Transmission</span>
+                    <strong>{{ singleCar.gear }}</strong>
+                </div>
+
+                <div class="detail">
+                    <span>Fuel</span>
+                    <strong>Diesel</strong>
+                </div>
+
+                <div class="detail">
+                    <span>Kilometers</span>
+                    <strong>{{ singleCar.kilometers }}</strong>
+                </div>
+
+                <div class="detail">
+                    <span>Daily Price</span>
+                    <strong>$75</strong>
+                </div>
+
+            </div>
+
+            <div class="buttons">
+
+                <button class="edit" (click)="editCar()">
+                    Edit Car
+                </button>
+
+                <button class="rent">
+                    Rent Now
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

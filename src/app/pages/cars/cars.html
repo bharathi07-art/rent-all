@@ -1,0 +1,22 @@
+<div class="cars-container">
+    
+    @for (car of cars.carInfo(); track car._id) {
+
+        <div  class="car-card">
+          <img src="../../assets/images/car1.jpg" alt="Car 1" class="car-image" />
+          <h3><a [routerLink]="['/cars', car._id]">{{ car.brand }} <strong>{{ car.model }}</strong></a></h3>
+
+          <p>Gear: {{ car.gear }}</p>
+          <p>Kilometers: {{ car.kilometers }}</p>
+         
+            <button class="edit" (click)="editCar(car._id)">
+                    Edit Car
+                </button>
+                <button class="delete" (click)="deleteCar(car._id)">
+                    Delete Car
+                </button>
+        </div>
+    }
+            
+</div>
+<button class="add-car-button" routerLink="/add-car">Add Car</button>

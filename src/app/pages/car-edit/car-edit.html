@@ -1,0 +1,89 @@
+
+
+<div class="form-container">
+
+    <div class="form-card">
+
+        <h2>Edit Car</h2>
+        <p class="subtitle">
+            Fill in the information below to edit the vehicle details.
+        </p>
+
+        <form [formGroup]="carForm" (ngSubmit)="onSubmit()">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="brand">Brand</label>
+                    <input
+                        type="text"
+                        id="brand"
+                        placeholder="Brand"
+                        formControlName="brand"
+                        value="{{ singleCar.brand }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="model">Model</label>
+                    <input
+                        type="text"
+                        id="model"
+                        placeholder="Model"
+                        formControlName="model"
+                        value="{{ singleCar.model }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="gear">Transmission</label>
+
+                    <select
+                        id="gear"
+                        formControlName="gear">
+
+                        <option value="">Select...</option>
+                        <option value="Automatic" [selected]="singleCar.gear === 'Automatic'">Automatic</option>
+                        <option value="Manual" [selected]="singleCar.gear === 'Manual'">Manual</option>
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="kilometers">Kilometers</label>
+                    <input
+                        type="number"
+                        id="kilometers"
+                        placeholder="Kilometers"
+                        formControlName="kilometers"
+                        value="{{ singleCar.kilometers }}">
+                </div>
+
+            </div>
+
+            <div class="buttons">
+
+                <button
+                    type="button"
+                    class="cancel"
+                    (click)="onCancel()">
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="save">
+                    Save Changes
+                </button>
+                <button 
+                    type="button"
+                    class="delete"
+                    (click)="onDelete()">
+                    Delete Car
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

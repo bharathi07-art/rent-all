@@ -1,0 +1,32 @@
+[
+    
+         { 
+            "id": 1, 
+            "brand": "Toyota ", 
+            "model": "Corolla", 
+            "gear": "Automatic", 
+            "kilometers": 60000 
+        },
+        { 
+            "id": 2, 
+            "brand": "Honda", 
+            "model": "Civic", 
+            "gear": "Manual", 
+            "kilometers": 30000 
+        },
+        { 
+            "id": 3, 
+            "brand": "Ford", 
+            "model": "Focus", 
+            "gear": "Automatic", 
+            "kilometers": 40000 
+        },
+        { 
+            "id": 4, 
+            "brand": "BMW", 
+            "model": "3 Series", 
+            "gear": "Automatic", 
+            "kilometers": 20000 
+        }
+
+]
