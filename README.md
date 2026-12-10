@@ -1,73 +1,108 @@
-# Rental System
+# Rental Cars
 
-Angular client and Express/MongoDB API for managing rental items, rentals, and purchases after a rental period.
+A web-based rental management system for browsing vehicles, submitting rental requests, managing inventory, and completing purchases after a rental period. The application uses Angular for the client and Express, MongoDB, and Mongoose for the API and data store.
+
+## Features
+
+- **Client portal:** Browse available vehicles, search and filter the catalog, request rentals, review rental history, and purchase an item after the rental period.
+- **Administration:** Manage inventory and client accounts, approve or reject rental requests, record returns, and view dashboard statistics.
+- **Inventory management:** Reserve stock when a rental is approved, prevent approvals when stock is unavailable, and restore availability when an item is returned.
+- **Authentication and access control:** Client and administrator accounts, JWT-based authentication, password hashing, and role-protected application routes and API endpoints.
+- **Starter catalog:** On startup, the API adds three sample vehicles if the item collection is empty. Existing inventory is not modified.
 
 ## Requirements
 
 - Node.js 22 or later and npm
-- MongoDB running locally, or a MongoDB connection string
+- MongoDB running locally or a MongoDB connection string
 
-## Setup
+## Getting started
 
-1. Install the frontend dependencies from the repository root:
+### 1. Install dependencies
 
-   ```bash
-   npm install
-   ```
+From the repository root, install the Angular dependencies:
 
-2. Configure and install the API:
+```bash
+npm install
+```
 
-   ```bash
-   cd backend
-   cp .env.example .env
-   npm install
-   ```
+Install the API dependencies and create its environment file:
 
-   Edit `backend/.env`. Set `MONGODB_URI` and replace `JWT_SECRET` with a random value of at least 32 characters. `MONGODB_DATABASE` defaults to `rental-cars`. To create the initial admin account, set `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` (12 to 72 bytes). The API creates that account if it does not exist.
+```bash
+cd backend
+npm install
+cp .env.example .env
+```
 
-   Public registration intentionally creates client accounts only. Administrators can create additional admin accounts from their dashboard; this prevents public users from granting themselves admin access.
+### 2. Configure the API
 
-3. Start the API and frontend in separate terminals, from the repository root:
+Edit `backend/.env` and set:
 
-   ```bash
-   cd backend
-   npm run dev
-   ```
+| Variable | Description |
+| --- | --- |
+| `MONGODB_URI` | MongoDB connection string. |
+| `MONGODB_DATABASE` | Database name; defaults to `rental-cars`. |
+| `JWT_SECRET` | Secret used to sign tokens; use a random value of at least 32 characters. |
+| `CLIENT_URL` | Allowed client origin; defaults to `http://localhost:4200`. |
+| `PORT` | API port; defaults to `3000`. |
 
-   ```bash
-   npm start
-   ```
+To create the initial administrator on API startup, set all three variables: `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD`. The password must be 12–72 bytes. The API creates the account only if it does not already exist. Public registration creates client accounts; signed-in administrators can create additional administrator accounts from the dashboard.
 
-4. Open [http://localhost:4200](http://localhost:4200). Sign in using the configured admin account or create a client account from the registration page.
+### 3. Run the application
 
-The API listens on `http://localhost:3000`; `CLIENT_URL` in the backend environment controls which frontend origin can connect. Startup waits for MongoDB and logs the connected database name. On first startup with an empty item collection, it adds three sample rental cars; existing inventory is left unchanged. Clients can browse these items from their dashboard. `GET /api/health` reports the current database connection state.
+Start the API in one terminal:
 
-## Features
+```bash
+cd backend
+npm run dev
+```
 
-- Admin item create/edit/delete, client directory, rental request approval/rejection/return, and revenue statistics.
-- Client item search and filters, rental requests, rental history, and purchase after the full approved rental period.
-- JWT authentication, bcrypt password hashing, role-protected API routes and Angular routes.
-- Rental inventory is reserved only when an admin approves a request; approval fails if no quantity remains. Inventory quantity is reduced when a renter buys the reserved item, and returned reservations become available again.
+Start the Angular client from the repository root in another terminal:
 
-## API overview
+```bash
+npm start
+```
 
-| Method | Endpoint | Access |
-| --- | --- | --- |
-| `POST` | `/api/auth/register` | Public; creates a client |
-| `POST` | `/api/auth/admin/register` | Admin |
-| `POST` | `/api/auth/login` | Public |
-| `GET` | `/api/auth/me` | Authenticated |
-| `GET` | `/api/items` | Public; supports `search`, `category`, `minPrice`, `maxPrice`, `available=true` |
-| `POST` | `/api/items` | Admin |
-| `PUT`, `DELETE` | `/api/items/:id` | Admin |
-| `POST` | `/api/rentals` | Client |
-| `GET` | `/api/rentals/mine` | Client |
-| `GET` | `/api/rentals` | Admin |
-| `PUT` | `/api/rentals/:id/approve`, `/reject`, `/return` | Admin |
-| `PUT` | `/api/rentals/:id/buy` | Owning client, after the rental period |
-| `GET` | `/api/admin/dashboard`, `/clients` | Admin |
-| `GET` | `/api/health` | Public |
+Open [http://localhost:4200](http://localhost:4200). Sign in with the configured administrator account or register a client account. The API is available at [http://localhost:3000](http://localhost:3000).
 
-## Development
+The API waits for MongoDB during startup and logs the connected database name. On the first startup with an empty item collection, it inserts sample Toyota Corolla, Honda Civic, and Ford Focus listings. Clients can browse these listings from the client dashboard.
 
-From the repository root, `npm run build` builds the Angular frontend and `npm test` runs its unit tests. From `backend/`, `npm start` starts the API without watch mode.
+## Rental workflow
+
+1. A client submits a rental request for an available item and selects the rental duration.
+2. An administrator approves or rejects the request. Stock is reserved when the request is approved.
+3. After the approved rental period, the client can purchase the rented item. A completed purchase reduces inventory.
+4. If the item is returned instead, its reserved stock becomes available again.
+
+## API reference
+
+| Method | Endpoint | Access | Purpose |
+| --- | --- | --- | --- |
+| `GET` | `/api/health` | Public | Check API and database connection status. |
+| `POST` | `/api/auth/register` | Public | Register a client account. |
+| `POST` | `/api/auth/login` | Public | Sign in. |
+| `GET` | `/api/auth/me` | Authenticated | Get the current account. |
+| `POST` | `/api/auth/admin/register` | Administrator | Create an administrator account. |
+| `GET` | `/api/items` | Public | Browse inventory; supports `search`, `category`, `minPrice`, `maxPrice`, and `available=true` filters. |
+| `POST` | `/api/items` | Administrator | Add an item. |
+| `PUT`, `DELETE` | `/api/items/:id` | Administrator | Update or delete an item. |
+| `POST` | `/api/rentals` | Client | Submit a rental request. |
+| `GET` | `/api/rentals/mine` | Client | View the signed-in client’s rentals. |
+| `GET` | `/api/rentals` | Administrator | View all rental requests. |
+| `PUT` | `/api/rentals/:id/approve` | Administrator | Approve a rental request. |
+| `PUT` | `/api/rentals/:id/reject` | Administrator | Reject a rental request. |
+| `PUT` | `/api/rentals/:id/return` | Administrator | Record an item return. |
+| `PUT` | `/api/rentals/:id/buy` | Owning client | Purchase an item after the rental period. |
+| `GET` | `/api/admin/dashboard` | Administrator | View dashboard statistics. |
+| `GET` | `/api/admin/clients` | Administrator | List client accounts. |
+
+## Development and tests
+
+Run these commands from the repository root:
+
+```bash
+npm run build
+npm test
+npm --prefix backend test
+```
+
+`npm run build` builds the Angular client. `npm test` runs the client tests, and `npm --prefix backend test` runs the API tests. To start the API without watch mode, run `npm start` from the `backend/` directory.
