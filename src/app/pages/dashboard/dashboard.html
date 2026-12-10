@@ -1,23 +1,175 @@
-<div class="dashboard">
-
-    <div class="stat-card">
-        <h2>Total Cars</h2>
-        <h1>{{ totalCars }}</h1>
-    </div>
-
-    <div class="stat-card">
-        <h2>Available Cars</h2>
-        <h1>41</h1>
-    </div>
-
-    <div class="stat-card">
-        <h2>Clients</h2>
-        <h1>{{ totalClients }}</h1>
-    </div>
-
-    <div class="stat-card">
-        <h2>Rentals</h2>
-        <h1>18</h1>
-    </div>
-
+<div class="page-heading">
+  <div>
+    <p class="eyebrow">{{ isAdmin() ? 'ADMINISTRATION' : 'YOUR RENTAL SPACE' }}</p>
+    <h1>{{ isAdmin() ? 'System dashboard' : 'Explore rentals' }}</h1>
+    <p class="muted">Hello {{ user()?.name }}. {{ isAdmin() ? 'Manage inventory, rental requests, and clients.' : 'Find an item and request a rental.' }}</p>
+  </div>
 </div>
+
+@if (error()) { <p class="message error" role="alert">{{ error() }}</p> }
+@if (notice()) { <p class="message success" role="status">{{ notice() }}</p> }
+
+@if (isAdmin()) {
+  <section class="stats-grid" aria-label="System statistics">
+    <article class="stat-card"><span>Items</span><strong>{{ stats()?.totalItems ?? '—' }}</strong></article>
+    <article class="stat-card"><span>Clients</span><strong>{{ stats()?.clients ?? '—' }}</strong></article>
+    <article class="stat-card"><span>Active rentals</span><strong>{{ stats()?.activeRentals ?? '—' }}</strong></article>
+    <article class="stat-card"><span>Pending requests</span><strong>{{ stats()?.pendingRentals ?? '—' }}</strong></article>
+    <article class="stat-card"><span>Total revenue</span><strong>{{ stats()?.totalRevenue ?? 0 | currency }}</strong></article>
+  </section>
+
+  <section class="panel">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">INVENTORY</p>
+        <h2>{{ selectedItem() ? 'Edit item' : 'Add an item' }}</h2>
+      </div>
+      @if (selectedItem()) { <button class="text-button" type="button" (click)="cancelEdit()">Cancel edit</button> }
+    </div>
+    <form class="item-form" [formGroup]="itemForm" (ngSubmit)="saveItem()">
+      <label>Name<input formControlName="name" maxlength="120"></label>
+      <label>Category<input formControlName="category" maxlength="80"></label>
+      <label>Daily rent ($)<input type="number" formControlName="dailyRent" min="0" step="0.01"></label>
+      <label>Buy price ($)<input type="number" formControlName="buyPrice" min="0" step="0.01"></label>
+      <label>Quantity<input type="number" formControlName="quantity" min="0" step="1"></label>
+      <label>Image URL<input type="url" formControlName="image" placeholder="https://..."></label>
+      <label class="wide">Description<textarea formControlName="description" rows="2" maxlength="2000"></textarea></label>
+      <div class="wide form-actions">
+        <button class="primary-button" type="submit" [disabled]="itemForm.invalid">{{ selectedItem() ? 'Save changes' : 'Add item' }}</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="section-heading"><div><p class="eyebrow">CATALOG</p><h2>Manage items</h2></div></div>
+    @if (items().length) {
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Category</th><th>Daily rent</th><th>Buy price</th><th>Quantity</th><th>Actions</th></tr></thead>
+          <tbody>
+            @for (item of items(); track item._id) {
+              <tr>
+                <td>{{ item.name }}</td><td>{{ item.category }}</td><td>{{ item.dailyRent | currency }}</td>
+                <td>{{ item.buyPrice | currency }}</td><td>{{ item.quantity }}</td>
+                <td class="actions"><button class="text-button" type="button" (click)="editItem(item)">Edit</button><button class="danger-button" type="button" (click)="deleteItem(item)">Delete</button></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else { <p class="empty-state">No items have been added yet.</p> }
+  </section>
+
+  <section class="panel">
+    <div class="section-heading"><div><p class="eyebrow">RENTALS</p><h2>Rental requests and returns</h2></div></div>
+    @if (rentals().length) {
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Client</th><th>Item</th><th>Period</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            @for (rental of rentals(); track rental._id) {
+              <tr>
+                <td>{{ rental.clientId?.name }}<small>{{ rental.clientId?.email }}</small></td>
+                <td>{{ rental.itemId?.name }}</td><td>{{ rental.days }} day(s)</td><td>{{ rental.totalRent | currency }}</td>
+                <td><span class="status" [class]="rental.status">{{ rental.status }}</span></td>
+                <td class="actions">
+                  @if (rental.status === 'pending') {
+                    <button class="text-button" type="button" (click)="approveRental(rental)">Approve</button>
+                    <button class="danger-button" type="button" (click)="rejectRental(rental)">Reject</button>
+                  } @else if (rental.status === 'active' || rental.status === 'approved') {
+                    <button class="text-button" type="button" (click)="returnRental(rental)">Mark returned</button>
+                  } @else { <span class="muted">—</span> }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else { <p class="empty-state">No rental requests yet.</p> }
+  </section>
+
+  <section class="panel">
+    <div class="section-heading"><div><p class="eyebrow">ACCOUNTS</p><h2>Clients</h2></div></div>
+    @if (clients().length) {
+      <div class="client-list">
+        @for (client of clients(); track client._id) {
+          <div class="client-row"><strong>{{ client.name }}</strong><span>{{ client.email }}</span></div>
+        }
+      </div>
+    } @else { <p class="empty-state">No client accounts yet.</p> }
+  </section>
+
+  <section class="panel">
+    <div class="section-heading"><div><p class="eyebrow">ADMIN ACCESS</p><h2>Create administrator account</h2></div></div>
+    <form class="item-form" [formGroup]="adminForm" (ngSubmit)="createAdmin()">
+      <label>Name<input formControlName="name" autocomplete="name"></label>
+      <label>Email<input type="email" formControlName="email" autocomplete="email"></label>
+      <label>Password<input type="password" formControlName="password" minlength="8" maxlength="72" autocomplete="new-password"></label>
+      <div class="wide form-actions"><button class="primary-button" type="submit" [disabled]="adminForm.invalid">Create admin</button></div>
+    </form>
+  </section>
+} @else {
+  <section class="panel filters">
+    <form [formGroup]="filterForm" (ngSubmit)="applyFilters()">
+      <label>Search<input formControlName="search" placeholder="Name, description, or category"></label>
+      <label>Category<input formControlName="category" placeholder="Any category"></label>
+      <label>Min daily price<input type="number" formControlName="minPrice" min="0"></label>
+      <label>Max daily price<input type="number" formControlName="maxPrice" min="0"></label>
+      <div class="filter-actions"><button class="primary-button" type="submit">Search</button><button class="text-button" type="button" (click)="resetFilters()">Clear</button></div>
+    </form>
+  </section>
+
+  @if (selectedRentalItem(); as selected) {
+    <section class="panel request-panel">
+      <div class="section-heading"><div><p class="eyebrow">RENTAL REQUEST</p><h2>{{ selected.name }}</h2></div><button class="text-button" type="button" (click)="selectedRentalItem.set(null)">Cancel</button></div>
+      <form class="request-form" [formGroup]="rentalForm" (ngSubmit)="requestRental()">
+        <label>Number of days<input type="number" formControlName="days" min="1" max="365"></label>
+        <p>Estimated rent: <strong>{{ selected.dailyRent * rentalForm.controls.days.value | currency }}</strong></p>
+        <button class="primary-button" type="submit" [disabled]="rentalForm.invalid">Send request</button>
+      </form>
+      <p class="hint">The rental starts after admin approval. Purchase is available after the complete rental period.</p>
+    </section>
+  }
+
+  <section class="catalog-grid" aria-label="Available items">
+    @for (item of items(); track item._id) {
+      <article class="item-card">
+        @if (item.image) { <img [src]="item.image" [alt]="item.name" loading="lazy"> }
+        <div class="item-body">
+          <div class="item-title"><div><span class="category">{{ item.category }}</span><h2>{{ item.name }}</h2></div><span class="availability">{{ item.availableQuantity ?? item.quantity }} available</span></div>
+          @if (item.description) { <p class="hint">{{ item.description }}</p> }
+          <p>Daily rent <strong>{{ item.dailyRent | currency }}</strong></p>
+          <p>Buy price <strong>{{ item.buyPrice | currency }}</strong></p>
+          <button class="primary-button" type="button" [disabled]="!(item.availableQuantity ?? item.quantity)" (click)="openRental(item)">Request to rent</button>
+        </div>
+      </article>
+    } @empty { <p class="empty-state panel">No matching items available.</p> }
+  </section>
+
+  <section class="panel">
+    <div class="section-heading"><div><p class="eyebrow">YOUR ACCOUNT</p><h2>Rental and purchase history</h2></div></div>
+    @if (rentals().length) {
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Requested</th><th>Period</th><th>Rent</th><th>Status</th><th>Purchase</th></tr></thead>
+          <tbody>
+            @for (rental of rentals(); track rental._id) {
+              <tr>
+                <td>{{ rental.itemId?.name }}</td><td>{{ rental.createdAt | date:'mediumDate' }}</td>
+                <td>{{ rental.days }} day(s) @if (rental.startDate) { <small>Starts {{ rental.startDate | date:'mediumDate' }}</small> }</td>
+                <td>{{ rental.totalRent | currency }}</td>
+                <td><span class="status" [class]="rental.status">{{ rental.status }}</span></td>
+                <td>
+                  @if (rental.status === 'purchased') { <span>{{ rental.purchasePrice | currency }} · {{ rental.buyDate | date:'mediumDate' }}</span> }
+                  @else if (canBuy(rental)) { <button class="primary-button small-button" type="button" (click)="buyRental(rental)">Buy for {{ rental.itemId.buyPrice | currency }}</button> }
+                  @else if (rental.status === 'active' || rental.status === 'approved') { <span class="muted">Available after rental period</span> }
+                  @else { <span class="muted">—</span> }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else { <p class="empty-state">Your rental history will appear here.</p> }
+  </section>
+}

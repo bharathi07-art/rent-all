@@ -15,12 +15,7 @@ export class ClientService {
      private router = inject(Router);
      private clientInfoSignal = signal<ClientData[]>([]);
      private serverUrl = 'http://localhost:3000/api/clients/'; // URL to the JSON file or API endpoint
-    constructor( private http: HttpClient) {
-         this.getClientData().subscribe(data => {
-         this.clientInfoSignal.set(data);
-      
-        });
-     }
+    constructor(private http: HttpClient) {}
 
     // method load car data from the JSON file
     getClientData(): Observable<ClientData[]> {

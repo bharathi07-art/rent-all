@@ -1,80 +1,20 @@
-/* Google Font */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-body{
-    font-family:'Poppins',sans-serif;
-    background:#f5f7fb;
-}
-
-.main{
-    display:flex;
-    min-height:100vh;
-}
-
-/* ==========================
-        SIDEBAR
-========================== */
-
-.header{
-    width:260px;
-    background:#111827;
-    color:white;
-    padding:30px 20px;
-    display:flex;
-    flex-direction:column;
-}
-
-.title{
-    font-size:28px;
-    font-weight:700;
-    margin-bottom:40px;
-    color:#fff;
-}
-
-.nav{
-    display:flex;
-    flex-direction:column;
-    gap:15px;
-}
-
-.nav a{
-    text-decoration:none;
-    color:#cbd5e1;
-    padding:14px 18px;
-    border-radius:12px;
-    transition:.3s;
-    font-size:17px;
-    font-weight:500;
-}
-
-.nav a:hover{
-    background:#1f2937;
-    color:white;
-}
-
-.nav a.active{
-    background:#2563eb;
-    color:white;
-}
-
-/* ==========================
-        CONTENT
-========================== */
-
-.content{
-    flex:1;
-    padding:40px;
-    overflow:auto;
-    background:#f4f6fb;
-}
-
-.content .title{
-    color:#111827;
-    margin-bottom:25px;
+:host { display: block; min-height: 100vh; color: #17283e; }
+* { box-sizing: border-box; }
+.main { min-height: calc(100vh - 60px); background: #f4f6fb; }
+.header { display: flex; align-items: center; gap: 30px; min-height: 68px; padding: 0 5vw; background: #111827; color: #fff; }
+.brand { color: #fff; font-size: 20px; font-weight: 800; text-decoration: none; }
+.nav { display: flex; gap: 12px; }
+.nav a { padding: 9px 12px; border-radius: 8px; color: #cbd5e1; font-size: 14px; text-decoration: none; }
+.nav a:hover, .nav a.active { background: #1f2937; color: white; }
+.account { display: flex; align-items: center; gap: 16px; margin-left: auto; color: #e2e8f0; font-size: 13px; }
+.account small { display: block; margin-top: 2px; color: #94a3b8; text-transform: capitalize; }
+.account button { padding: 8px 11px; border: 1px solid #475569; border-radius: 8px; background: transparent; color: #fff; cursor: pointer; }
+.content { width: min(1440px, 100%); min-height: calc(100vh - 128px); margin: 0 auto; padding: 36px clamp(18px, 4vw, 56px); }
+.footer { min-height: 60px; padding: 20px; background: #fff; color: #7a8798; font-size: 12px; text-align: center; }
+.footer p { margin: 0; }
+@media (max-width: 600px) {
+  .header { flex-wrap: wrap; gap: 10px; padding: 12px 18px; }
+  .nav { margin-left: auto; }
+  .account { width: 100%; justify-content: space-between; margin: 0; }
+  .content { padding: 24px 14px; }
 }

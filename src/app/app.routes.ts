@@ -1,43 +1,21 @@
 import { Routes } from '@angular/router';
+import { authGuard, guestGuard, roleGuard } from './auth.guard';
 
 export const routes: Routes = [
-    {
-
-        path: '',
-        pathMatch: 'full',
-        loadComponent: () => import('./pages/dashboard/dashboard').then((m) => m.Dashboard),
-    },
-    {
-        path: 'cars',
-        loadComponent: () => import('./pages/cars/cars').then((m) => m.Cars),
-    }, 
-    {
-        path: 'cars/:id',
-        loadComponent: () => import('./pages/car-details/car-details').then((m) => m.CarDetails),
-    },
-    {
-        path: 'car-edit/:id',
-        loadComponent: () => import('./pages/car-edit/car-edit').then((m) => m.CarEdit),
-    },
-    {
-        path: 'clients',
-        loadComponent: () => import('./pages/clients/clients').then((m) => m.Clients),
-    },
-    {
-        path: 'clients/:id',
-        loadComponent: () => import('./pages/client-details/client-details').then((m) => m.ClientDetails),
-    },
-    {
-        path: 'client-edit/:id',
-        loadComponent: () => import('./pages/client-edit/client-edit').then((m) => m.ClientEdit),
-    },
-    {
-        path: 'add-car',
-        loadComponent: () => import('./pages/add-car/add-car').then((m) => m.AddCar),
-    },
-    {
-        path: 'add-client',
-        loadComponent: () => import('./pages/add-client/add-client').then((m) => m.AddClient),
-    }
-
+  { path: '', pathMatch: 'full', redirectTo: 'login' },
+  { path: 'login', canActivate: [guestGuard], loadComponent: () => import('./pages/login/login').then((m) => m.Login) },
+  { path: 'register', canActivate: [guestGuard], loadComponent: () => import('./pages/register/register').then((m) => m.Register) },
+  {
+    path: 'admin',
+    canActivate: [authGuard, roleGuard],
+    data: { role: 'admin' },
+    loadComponent: () => import('./pages/dashboard/dashboard').then((m) => m.Dashboard)
+  },
+  {
+    path: 'client',
+    canActivate: [authGuard, roleGuard],
+    data: { role: 'client' },
+    loadComponent: () => import('./pages/dashboard/dashboard').then((m) => m.Dashboard)
+  },
+  { path: '**', redirectTo: '' }
 ];
