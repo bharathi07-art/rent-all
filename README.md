@@ -8,7 +8,7 @@ A web-based rental management system for browsing vehicles, submitting rental re
 - **Administration:** Manage inventory and client accounts, approve or reject rental requests, record returns, and view dashboard statistics.
 - **Inventory management:** Reserve stock when a rental is approved, prevent approvals when stock is unavailable, and restore availability when an item is returned.
 - **Authentication and access control:** Client and administrator accounts, JWT-based authentication, password hashing, and role-protected application routes and API endpoints.
-- **Starter catalog:** On startup, the API adds three sample vehicles if the item collection is empty. Existing inventory is not modified.
+- **Starter catalog:** On startup, the API adds any missing sample vehicles without changing existing inventory.
 
 ## Requirements
 
@@ -64,7 +64,7 @@ npm start
 
 Open [http://localhost:4200](http://localhost:4200). Sign in with the configured administrator account or register a client account. The API is available at [http://localhost:3000](http://localhost:3000).
 
-The API waits for MongoDB during startup and logs the connected database name. On the first startup with an empty item collection, it inserts sample Toyota Corolla, Honda Civic, and Ford Focus listings. Clients can browse these listings from the client dashboard.
+The API waits for MongoDB during startup and logs the connected database name. It ensures Toyota Corolla, Honda Civic, and Ford Focus sample listings are present, adding only names that are not already in the catalog. Client catalog requests include only items with available stock.
 
 ## Rental workflow
 

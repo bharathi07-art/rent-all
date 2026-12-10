@@ -59,12 +59,19 @@ export class RentalApiService {
 
   constructor(private readonly http: HttpClient) {}
 
-  getItems(filters: { search?: string; category?: string; minPrice?: number | null; maxPrice?: number | null } = {}) {
+  getItems(filters: {
+    search?: string;
+    category?: string;
+    minPrice?: number | null;
+    maxPrice?: number | null;
+    available?: boolean;
+  } = {}) {
     let params = new HttpParams();
     if (filters.search) params = params.set('search', filters.search);
     if (filters.category) params = params.set('category', filters.category);
     if (filters.minPrice !== null && filters.minPrice !== undefined) params = params.set('minPrice', filters.minPrice);
     if (filters.maxPrice !== null && filters.maxPrice !== undefined) params = params.set('maxPrice', filters.maxPrice);
+    if (filters.available) params = params.set('available', 'true');
     return this.http.get<{ items: RentalItem[] }>(`${this.baseUrl}/items`, { params });
   }
 

@@ -6,16 +6,16 @@ import Item from './models/Item.js';
 import User from './models/User.js';
 
 async function seedInitialItems() {
-  if (await Item.estimatedDocumentCount() > 0) return;
-
-  await Item.insertMany([
+  const starterItems = [
     {
       name: 'Toyota Corolla',
       description: 'Comfortable and fuel-efficient sedan for everyday trips.',
       category: 'Sedan',
       dailyRent: 45,
       buyPrice: 24000,
-      quantity: 2
+      quantity: 2,
+      reservedQuantity: 0,
+      status: 'available'
     },
     {
       name: 'Honda Civic',
@@ -23,7 +23,9 @@ async function seedInitialItems() {
       category: 'Compact',
       dailyRent: 50,
       buyPrice: 26000,
-      quantity: 2
+      quantity: 2,
+      reservedQuantity: 0,
+      status: 'available'
     },
     {
       name: 'Ford Focus',
@@ -31,10 +33,22 @@ async function seedInitialItems() {
       category: 'Compact',
       dailyRent: 40,
       buyPrice: 22000,
-      quantity: 1
+      quantity: 1,
+      reservedQuantity: 0,
+      status: 'available'
     }
-  ]);
-  console.log('Added starter rental items to the catalog.');
+  ];
+
+  let addedCount = 0;
+  for (const item of starterItems) {
+    const result = await Item.updateOne(
+      { name: item.name },
+      { $setOnInsert: item },
+      { upsert: true }
+    );
+    addedCount += result.upsertedCount;
+  }
+  if (addedCount) console.log(`Added ${addedCount} starter rental item(s) to the catalog.`);
 }
 
 async function createAdminFromEnvironment() {

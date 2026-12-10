@@ -66,7 +66,7 @@ export class Dashboard implements OnInit {
   }
 
   loadItems(filters = this.filterForm.getRawValue()): void {
-    this.api.getItems(filters).subscribe({
+    this.api.getItems({ ...filters, available: !this.isAdmin() }).subscribe({
       next: ({ items }) => this.items.set(items),
       error: (error) => this.showError(error)
     });
