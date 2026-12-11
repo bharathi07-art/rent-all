@@ -1,6 +1,6 @@
 # Rental Cars
 
-A web-based rental management system for browsing vehicles, submitting rental requests, managing inventory, and completing purchases after a rental period. The application uses Angular for the client and Express, MongoDB, and Mongoose for the API and data store.
+A web-based rental management system for browsing vehicles, submitting rental requests, managing inventory, and completing purchases after a rental period. The application uses Angular for the client and ASP.NET Core with MongoDB for the API and data store.
 
 ## Features
 
@@ -12,6 +12,7 @@ A web-based rental management system for browsing vehicles, submitting rental re
 
 ## Requirements
 
+- .NET 10 SDK
 - Node.js 22 or later and npm
 - MongoDB running locally or a MongoDB connection string
 
@@ -25,13 +26,13 @@ From the repository root, install the Angular dependencies:
 npm install
 ```
 
-Install the API dependencies and create its environment file:
+Create the API environment file if one does not already exist:
 
 ```bash
-cd backend
-npm install
-cp .env.example .env
+cp -n backend/.env.example backend/.env
 ```
+
+The .NET API restores its NuGet packages when it is built or run.
 
 ### 2. Configure the API
 
@@ -53,7 +54,7 @@ Start the API in one terminal:
 
 ```bash
 cd backend
-npm run dev
+dotnet run
 ```
 
 Start the Angular client from the repository root in another terminal:
@@ -64,7 +65,7 @@ npm start
 
 Open [http://localhost:4200](http://localhost:4200). Sign in with the configured administrator account or register a client account. The API is available at [http://localhost:3000](http://localhost:3000).
 
-The API waits for MongoDB during startup and logs the connected database name. It ensures Toyota Corolla, Honda Civic, and Ford Focus sample listings are present, adding only names that are not already in the catalog. Client catalog requests include only items with available stock.
+The API reads `backend/.env` when started from the `backend/` directory, waits for MongoDB during startup, and logs the connected database name. It ensures Toyota Corolla, Honda Civic, and Ford Focus sample listings are present, adding only names that are not already in the catalog. Client catalog requests include only items with available stock.
 
 ## Rental workflow
 
@@ -102,7 +103,7 @@ Run these commands from the repository root:
 ```bash
 npm run build
 npm test
-npm --prefix backend test
+dotnet build backend/RentalCars.Api.csproj
 ```
 
-`npm run build` builds the Angular client. `npm test` runs the client tests, and `npm --prefix backend test` runs the API tests. To start the API without watch mode, run `npm start` from the `backend/` directory.
+`npm run build` builds the Angular client, `npm test` runs the client tests, and `dotnet build backend/RentalCars.Api.csproj` builds the API.
