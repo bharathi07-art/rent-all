@@ -34,6 +34,24 @@ cp -n backend/.env.example backend/.env
 
 The .NET API restores its NuGet packages when it is built or run.
 
+#### Kali/Linux local .NET SDK
+
+If you installed the .NET SDK into `~/.dotnet` and `dotnet` reports that `/usr/share/dotnet/host/fxr` is missing, make sure your shell uses the local SDK before the system installation. Run this in each new terminal:
+
+```bash
+export DOTNET_ROOT="$HOME/.dotnet"
+export PATH="$DOTNET_ROOT:$PATH"
+hash -r
+dotnet --info
+```
+
+For zsh, add these exports to `~/.zshrc` to keep them in new terminals:
+
+```bash
+printf '\nexport DOTNET_ROOT="$HOME/.dotnet"\nexport PATH="$DOTNET_ROOT:$PATH"\n' >> ~/.zshrc
+source ~/.zshrc
+```
+
 ### 2. Configure the API
 
 Edit `backend/.env` and set:
@@ -50,7 +68,7 @@ To create the initial administrator on API startup, set all three variables: `AD
 
 ### 3. Run the application
 
-Start the API in one terminal:
+Start the API in one terminal from the repository root:
 
 ```bash
 cd backend
@@ -66,6 +84,12 @@ npm start
 Open [http://localhost:4200](http://localhost:4200). Sign in with the configured administrator account or register a client account. The API is available at [http://localhost:3000](http://localhost:3000).
 
 The API reads `backend/.env` when started from the `backend/` directory, waits for MongoDB during startup, and logs the connected database name. It ensures Toyota Corolla, Honda Civic, and Ford Focus sample listings are present, adding only names that are not already in the catalog. Client catalog requests include only items with available stock.
+
+If `dotnet run` fails with permission denied errors under `backend/bin` or `backend/obj`, and those generated directories are owned by root, fix their ownership from the repository root (do not run `dotnet` with `sudo`):
+
+```bash
+sudo chown -R "$USER":"$(id -gn)" backend/bin backend/obj
+```
 
 ## Rental workflow
 
